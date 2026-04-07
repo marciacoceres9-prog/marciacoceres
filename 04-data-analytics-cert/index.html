@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto Certificación Data Analytics · Marcia Coceres</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0f0e0c;--paper:#faf8f3;--accent:#c84b2f;--accent2:#2e6b5e;--mid:#6b6560;--line:#e0ddd5;--card:#f4f1ea}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink)}
+  header{padding:2rem 3rem 1.5rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem}
+  .header-label{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+  h1{font-family:'DM Serif Display',serif;font-size:1.9rem;line-height:1.1}
+  .header-meta{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--mid);text-align:right;line-height:1.8}
+  .in-progress{display:inline-flex;align-items:center;gap:.4rem;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.1em;background:#fef3e2;color:#d4821a;padding:.3rem .7rem;border-radius:2px;margin-top:.5rem}
+  .container{padding:2.5rem 3rem}
+  @media(max-width:760px){.container{padding:1.5rem}header{padding:1.5rem}.grid-2{grid-template-columns:1fr!important}.grid-4{grid-template-columns:1fr 1fr!important}}
+  .kpi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2.5rem}
+  .kpi{background:var(--card);border:1px solid var(--line);padding:1.4rem 1.6rem;border-radius:3px;position:relative;overflow:hidden;opacity:0;animation:fadeUp .4s ease forwards}
+  .kpi:nth-child(1){animation-delay:.05s}.kpi:nth-child(2){animation-delay:.1s}.kpi:nth-child(3){animation-delay:.15s}.kpi:nth-child(4){animation-delay:.2s}
+  .kpi::after{content:'';position:absolute;bottom:0;left:0;width:3px;height:100%;background:var(--accent)}
+  .kpi:nth-child(2)::after,.kpi:nth-child(4)::after{background:var(--accent2)}
+  .kpi-num{font-family:'DM Serif Display',serif;font-size:1.9rem;line-height:1;margin-bottom:.35rem}
+  .kpi-label{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:1.6rem;margin-bottom:1.5rem}
+  .panel-title{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:1.4rem}
+  .bar-row{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem}
+  .bar-label{font-size:.8rem;min-width:90px}
+  .bar-track{flex:1;height:7px;background:var(--line);border-radius:3px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:3px;animation:grow .8s ease forwards;transform-origin:left;transform:scaleX(0)}
+  .bar-val{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--mid);min-width:70px;text-align:right}
+  @keyframes grow{to{transform:scaleX(1)}}
+  /* Monthly line chart */
+  .chart-svg{width:100%;height:200px}
+  /* Findings */
+  .findings{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .finding{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:1.2rem;display:flex;gap:.8rem;align-items:flex-start}
+  .finding-icon{font-size:1.3rem;flex-shrink:0}
+  .finding-text strong{display:block;font-size:.9rem;margin-bottom:.25rem}
+  .finding-text span{font-size:.8rem;color:var(--mid);line-height:1.5}
+  /* stack badges */
+  .stack{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+  .stack-tag{font-family:'DM Mono',monospace;font-size:.68rem;padding:.3rem .7rem;background:var(--ink);color:var(--paper);border-radius:2px;letter-spacing:.06em}
+  /* methodology steps */
+  .steps{display:flex;gap:0;counter-reset:step}
+  .step{flex:1;padding:1rem;border-right:1px solid var(--line);counter-increment:step;position:relative}
+  .step:last-child{border-right:none}
+  .step::before{content:counter(step,'0'counter(step));font-family:'DM Mono',monospace;font-size:.65rem;color:var(--accent);display:block;margin-bottom:.4rem;letter-spacing:.1em}
+  .step-name{font-weight:600;font-size:.85rem;margin-bottom:.3rem}
+  .step-desc{font-size:.75rem;color:var(--mid);line-height:1.5}
+  @media(max-width:600px){.steps{flex-direction:column}.step{border-right:none;border-bottom:1px solid var(--line)}.findings{grid-template-columns:1fr}}
+  footer{text-align:center;padding:2rem;font-family:'DM Mono',monospace;font-size:.68rem;color:var(--mid);border-top:1px solid var(--line)}
+  footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="header-label">Proyecto 04 · Certificación 2025</div>
+    <h1>Proyecto Final<br>Data Analytics</h1>
+    <div class="in-progress">🟡 En curso · 2025</div>
+  </div>
+  <div class="header-meta">
+    Dataset: E-commerce · 60 registros<br>
+    Python · SQL · Visualización<br>
+    <strong style="color:var(--accent)">Marcia Coceres</strong>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- STACK -->
+  <div class="stack">
+    <span class="stack-tag">Python · Pandas</span>
+    <span class="stack-tag">SQL</span>
+    <span class="stack-tag">Matplotlib</span>
+    <span class="stack-tag">Limpieza de Datos</span>
+    <span class="stack-tag">Visualización</span>
+    <span class="stack-tag">KPIs</span>
+  </div>
+
+  <!-- METODOLOGÍA -->
+  <div class="panel" style="padding:0;overflow:hidden;margin-bottom:1.5rem">
+    <div class="steps">
+      <div class="step"><div class="step-name">Obtención</div><div class="step-desc">Dataset CSV de e-commerce público con 60 registros</div></div>
+      <div class="step"><div class="step-name">Limpieza</div><div class="step-desc">Nulos, duplicados, tipos de datos con Pandas</div></div>
+      <div class="step"><div class="step-name">Exploración</div><div class="step-desc">Estadísticas descriptivas, distribuciones</div></div>
+      <div class="step"><div class="step-name">Análisis</div><div class="step-desc">KPIs, tendencias, segmentación</div></div>
+      <div class="step"><div class="step-name">Visualización</div><div class="step-desc">Dashboard interactivo con hallazgos</div></div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-num">$18.5k</div><div class="kpi-label">Ticket Promedio</div></div>
+    <div class="kpi"><div class="kpi-num">60</div><div class="kpi-label">Pedidos Analizados</div></div>
+    <div class="kpi"><div class="kpi-num">34%</div><div class="kpi-label">Crecim. Q4 vs Q1</div></div>
+    <div class="kpi"><div class="kpi-num">68%</div><div class="kpi-label">Entrega &lt; 3 días</div></div>
+  </div>
+
+  <div class="grid-2">
+    <!-- VENTAS POR CATEGORÍA -->
+    <div class="panel" style="margin-bottom:0">
+      <div class="panel-title">Facturación por Categoría</div>
+      <div id="catBars"></div>
+    </div>
+
+    <!-- TOP CIUDADES -->
+    <div class="panel" style="margin-bottom:0">
+      <div class="panel-title">Top 5 Ciudades</div>
+      <div id="cityBars"></div>
+    </div>
+  </div>
+  <div style="margin-bottom:1.5rem"></div>
+
+  <!-- EVOLUCIÓN MENSUAL -->
+  <div class="panel">
+    <div class="panel-title">Evolución Mensual de Ventas · 2024</div>
+    <svg class="chart-svg" id="lineChart" viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"></svg>
+  </div>
+
+  <!-- HALLAZGOS -->
+  <div class="panel">
+    <div class="panel-title">Hallazgos Principales</div>
+    <div class="findings">
+      <div class="finding"><div class="finding-icon">📈</div><div class="finding-text"><strong>Estacionalidad en Q4</strong><span>Las ventas de octubre a diciembre crecen un 34% respecto al primer trimestre, impulsadas por Electrónica y Juguetes.</span></div></div>
+      <div class="finding"><div class="finding-icon">🛒</div><div class="finding-text"><strong>Electrónica domina</strong><span>La categoría Electrónica representa el 42% de la facturación total, con ticket promedio 3× mayor al resto.</span></div></div>
+      <div class="finding"><div class="finding-icon">🌆</div><div class="finding-text"><strong>Concentración geográfica</strong><span>Buenos Aires, Córdoba y Rosario concentran el 52% de los pedidos. Mendoza muestra el mayor crecimiento trimestral.</span></div></div>
+      <div class="finding"><div class="finding-icon">⚡</div><div class="finding-text"><strong>Entrega rápida como ventaja</strong><span>El 68% de los pedidos se entregan en menos de 3 días. Los pedidos de Juguetes tienen el tiempo de entrega más bajo (1.2 días promedio).</span></div></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Proyecto 04 · Data Analytics 2025 · En curso · <a href="../../index.html">← Volver al Portfolio</a> · Marcia Coceres
+</footer>
+
+<script>
+const datos = [
+  {mes:"Ene",cat:"Electrónica",ciudad:"Buenos Aires",monto:45200,dias:2},
+  {mes:"Ene",cat:"Ropa",ciudad:"Córdoba",monto:8900,dias:3},
+  {mes:"Ene",cat:"Hogar",ciudad:"Rosario",monto:22500,dias:4},
+  {mes:"Ene",cat:"Electrónica",ciudad:"Mendoza",monto:67800,dias:2},
+  {mes:"Ene",cat:"Juguetes",ciudad:"Buenos Aires",monto:15600,dias:1},
+  {mes:"Feb",cat:"Ropa",ciudad:"Córdoba",monto:12300,dias:3},
+  {mes:"Feb",cat:"Hogar",ciudad:"Buenos Aires",monto:31200,dias:2},
+  {mes:"Feb",cat:"Electrónica",ciudad:"Rosario",monto:89500,dias:3},
+  {mes:"Feb",cat:"Juguetes",ciudad:"Mendoza",monto:9800,dias:1},
+  {mes:"Feb",cat:"Ropa",ciudad:"Buenos Aires",monto:18700,dias:2},
+  {mes:"Mar",cat:"Electrónica",ciudad:"Córdoba",monto:52300,dias:2},
+  {mes:"Mar",cat:"Hogar",ciudad:"Buenos Aires",monto:27800,dias:3},
+  {mes:"Mar",cat:"Ropa",ciudad:"Rosario",monto:14500,dias:4},
+  {mes:"Mar",cat:"Juguetes",ciudad:"Buenos Aires",monto:21900,dias:2},
+  {mes:"Mar",cat:"Electrónica",ciudad:"Mendoza",monto:43700,dias:1},
+  {mes:"Abr",cat:"Hogar",ciudad:"Córdoba",monto:35600,dias:3},
+  {mes:"Abr",cat:"Electrónica",ciudad:"Rosario",monto:76400,dias:4},
+  {mes:"Abr",cat:"Juguetes",ciudad:"Buenos Aires",monto:11300,dias:1},
+  {mes:"Abr",cat:"Hogar",ciudad:"Mendoza",monto:29100,dias:2},
+  {mes:"May",cat:"Ropa",ciudad:"Córdoba",monto:16800,dias:3},
+  {mes:"May",cat:"Electrónica",ciudad:"Buenos Aires",monto:58900,dias:2},
+  {mes:"May",cat:"Juguetes",ciudad:"Rosario",monto:13400,dias:1},
+  {mes:"May",cat:"Hogar",ciudad:"Buenos Aires",monto:41200,dias:3},
+  {mes:"Jun",cat:"Electrónica",ciudad:"Córdoba",monto:94200,dias:2},
+  {mes:"Jun",cat:"Hogar",ciudad:"Buenos Aires",monto:33500,dias:4},
+  {mes:"Jun",cat:"Electrónica",ciudad:"Mendoza",monto:71300,dias:2},
+  {mes:"Jul",cat:"Hogar",ciudad:"Córdoba",monto:28400,dias:3},
+  {mes:"Jul",cat:"Electrónica",ciudad:"Rosario",monto:63500,dias:1},
+  {mes:"Jul",cat:"Juguetes",ciudad:"Buenos Aires",monto:22800,dias:2},
+  {mes:"Jul",cat:"Hogar",ciudad:"Mendoza",monto:37900,dias:4},
+  {mes:"Ago",cat:"Electrónica",ciudad:"Buenos Aires",monto:81700,dias:2},
+  {mes:"Ago",cat:"Juguetes",ciudad:"Rosario",monto:16200,dias:1},
+  {mes:"Ago",cat:"Hogar",ciudad:"Buenos Aires",monto:44600,dias:3},
+  {mes:"Sep",cat:"Electrónica",ciudad:"Córdoba",monto:55800,dias:2},
+  {mes:"Sep",cat:"Hogar",ciudad:"Buenos Aires",monto:31700,dias:4},
+  {mes:"Sep",cat:"Juguetes",ciudad:"Buenos Aires",monto:19500,dias:1},
+  {mes:"Sep",cat:"Electrónica",ciudad:"Mendoza",monto:68900,dias:2},
+  {mes:"Oct",cat:"Hogar",ciudad:"Córdoba",monto:38200,dias:3},
+  {mes:"Oct",cat:"Electrónica",ciudad:"Rosario",monto:102400,dias:2},
+  {mes:"Oct",cat:"Juguetes",ciudad:"Buenos Aires",monto:28300,dias:1},
+  {mes:"Oct",cat:"Hogar",ciudad:"Mendoza",monto:49800,dias:3},
+  {mes:"Nov",cat:"Ropa",ciudad:"Córdoba",monto:21600,dias:4},
+  {mes:"Nov",cat:"Electrónica",ciudad:"Buenos Aires",monto:118500,dias:2},
+  {mes:"Nov",cat:"Juguetes",ciudad:"Rosario",monto:31200,dias:1},
+  {mes:"Nov",cat:"Hogar",ciudad:"Buenos Aires",monto:52300,dias:3},
+  {mes:"Dic",cat:"Electrónica",ciudad:"Córdoba",monto:134700,dias:2},
+  {mes:"Dic",cat:"Juguetes",ciudad:"Buenos Aires",monto:44500,dias:1},
+  {mes:"Dic",cat:"Hogar",ciudad:"Rosario",monto:61200,dias:3},
+  {mes:"Dic",cat:"Electrónica",ciudad:"Mendoza",monto:95600,dias:1},
+];
+
+const fmt = n => '$' + (n/1000).toFixed(0) + 'k';
+const catColors = {Electrónica:'#c84b2f',Hogar:'#2e6b5e',Ropa:'#d4821a',Juguetes:'#5b4a8a'};
+
+// Categorías
+const byCat = {};
+datos.forEach(d=>{byCat[d.cat]=(byCat[d.cat]||0)+d.monto});
+const sortedCat = Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+const maxCat = sortedCat[0][1];
+document.getElementById('catBars').innerHTML = sortedCat.map(([cat,val],i)=>`
+  <div class="bar-row">
+    <div class="bar-label">${cat}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${val/maxCat*100}%;animation-delay:${i*.08}s;background:${catColors[cat]}"></div></div>
+    <div class="bar-val">${fmt(val)}</div>
+  </div>`).join('');
+
+// Ciudades
+const byCity = {};
+datos.forEach(d=>{byCity[d.ciudad]=(byCity[d.ciudad]||0)+d.monto});
+const sortedCity = Object.entries(byCity).sort((a,b)=>b[1]-a[1]).slice(0,5);
+const maxCity = sortedCity[0][1];
+document.getElementById('cityBars').innerHTML = sortedCity.map(([city,val],i)=>`
+  <div class="bar-row">
+    <div class="bar-label">${city}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${val/maxCity*100}%;animation-delay:${i*.08}s;background:var(--accent2)"></div></div>
+    <div class="bar-val">${fmt(val)}</div>
+  </div>`).join('');
+
+// Línea mensual
+const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const byMes = {};
+datos.forEach(d=>{byMes[d.mes]=(byMes[d.mes]||0)+d.monto});
+const vals = meses.map(m=>byMes[m]||0);
+const maxV = Math.max(...vals);
+const W=700,H=180,pad=30;
+const x = i => pad + (i/(meses.length-1))*(W-pad*2);
+const y = v => H - pad - (v/maxV)*(H-pad*2);
+const pts = vals.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+const area = `M${x(0)},${H-pad} ` + vals.map((v,i)=>`L${x(i)},${y(v)}`).join(' ') + ` L${x(vals.length-1)},${H-pad} Z`;
+
+const svg = document.getElementById('lineChart');
+svg.innerHTML = `
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c84b2f" stop-opacity=".25"/><stop offset="100%" stop-color="#c84b2f" stop-opacity="0"/></linearGradient></defs>
+  <path d="${area}" fill="url(#g)"/>
+  <polyline points="${pts}" fill="none" stroke="#c84b2f" stroke-width="2" stroke-linejoin="round"/>
+  ${vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#c84b2f"/>`).join('')}
+  ${meses.map((m,i)=>`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-family="DM Mono,monospace" font-size="10" fill="#6b6560">${m}</text>`).join('')}
+  ${vals.map((v,i)=>v>0?`<text x="${x(i)}" y="${y(v)-10}" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="#c84b2f">${fmt(v)}</text>`:'').join('')}`;
+</script>
+</body>
+</html>

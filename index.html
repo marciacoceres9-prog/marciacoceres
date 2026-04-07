@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcia Coceres — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #faf8f3;
+    --accent: #c84b2f;
+    --accent2: #2e6b5e;
+    --mid: #6b6560;
+    --line: #e0ddd5;
+    --card: #f4f1ea;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ──── NAV ──── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(250,248,243,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: .78rem; letter-spacing: .12em;
+    color: var(--mid); text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: .85rem; color: var(--mid);
+    text-decoration: none; letter-spacing: .04em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ──── HERO ──── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -30%; right: -10%;
+    width: 55vw; height: 55vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, #e8e2d4 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.4rem;
+    display: flex; align-items: center; gap: .6rem;
+  }
+  .hero-label::before {
+    content: ''; display: block;
+    width: 2rem; height: 1px; background: var(--accent);
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.08;
+    margin-bottom: 1.6rem;
+  }
+  .hero-title em { font-style: italic; color: var(--accent2); }
+  .hero-bio {
+    font-size: 1.05rem; line-height: 1.75;
+    color: var(--mid); max-width: 42ch;
+    margin-bottom: 2.4rem;
+  }
+  .hero-cta {
+    display: inline-flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: .75rem 1.8rem;
+    font-size: .88rem; font-weight: 500; letter-spacing: .04em;
+    text-decoration: none; border-radius: 2px;
+    transition: all .22s;
+    cursor: pointer; border: none; font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+  }
+  .btn-primary:hover { background: #a83a20; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--ink);
+    border: 1.5px solid var(--ink);
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+  .hero-visual {
+    position: relative;
+  }
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 1.6rem;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp .5s ease forwards;
+  }
+  .stat-card:nth-child(1) { animation-delay: .1s; }
+  .stat-card:nth-child(2) { animation-delay: .2s; }
+  .stat-card:nth-child(3) { animation-delay: .3s; }
+  .stat-card:nth-child(4) { animation-delay: .4s; }
+  .stat-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 3px; height: 100%; background: var(--accent);
+  }
+  .stat-card:nth-child(2)::after { background: var(--accent2); }
+  .stat-card:nth-child(4)::after { background: var(--accent2); }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem; line-height: 1;
+    margin-bottom: .4rem;
+  }
+  .stat-label {
+    font-size: .78rem; color: var(--mid);
+    letter-spacing: .06em; text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ──── SECTIONS ──── */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: .8rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    margin-bottom: 3rem;
+    max-width: 20ch;
+  }
+  .section-divider {
+    border: none; border-top: 1px solid var(--line);
+    margin: 0 3rem;
+  }
+
+  /* ──── SKILLS ──── */
+  .skills-section { background: var(--ink); color: var(--paper); }
+  .skills-section .section-label { color: #c8b89a; }
+  .skills-section .section-title { color: var(--paper); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-item {
+    border: 1px solid rgba(255,255,255,.12);
+    padding: 1.6rem;
+    border-radius: 3px;
+    transition: border-color .2s, transform .2s;
+  }
+  .skill-item:hover { border-color: rgba(255,255,255,.35); transform: translateY(-2px); }
+  .skill-icon {
+    font-size: 1.4rem; margin-bottom: .8rem;
+  }
+  .skill-name {
+    font-weight: 600; margin-bottom: .4rem; font-size: .95rem;
+  }
+  .skill-desc {
+    font-size: .82rem; color: rgba(255,255,255,.5); line-height: 1.6;
+  }
+  .skill-bar {
+    margin-top: .9rem;
+    height: 3px; background: rgba(255,255,255,.12); border-radius: 2px;
+    overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%; background: var(--accent); border-radius: 2px;
+    animation: fillBar 1s ease forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  @keyframes fillBar { to { transform: scaleX(1); } }
+
+  /* ──── PROYECTOS ──── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,.08);
+  }
+  .project-top {
+    padding: 2rem;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem; color: var(--mid);
+    letter-spacing: .12em; margin-bottom: .6rem;
+  }
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem; margin-bottom: .8rem;
+    line-height: 1.2;
+  }
+  .project-desc {
+    font-size: .87rem; color: var(--mid); line-height: 1.65;
+  }
+  .project-bottom {
+    padding: 1.2rem 2rem;
+    display: flex; flex-wrap: wrap; gap: .5rem;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: .68rem; letter-spacing: .08em;
+    padding: .25rem .7rem;
+    background: var(--line); border-radius: 2px;
+    color: var(--mid);
+  }
+  .project-accent {
+    position: absolute; top: 0; right: 0;
+    width: 4px; height: 100%;
+    background: var(--accent);
+  }
+  .project-card:nth-child(2n) .project-accent { background: var(--accent2); }
+
+  /* ──── EXPERIENCIA ──── */
+  .exp-timeline { max-width: 720px; }
+  .exp-item {
+    display: grid; grid-template-columns: 140px 1fr;
+    gap: 2rem; padding: 2rem 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute; left: 140px; top: 2.5rem;
+    width: 8px; height: 8px;
+    border-radius: 50%; background: var(--accent);
+    transform: translateX(-50%);
+  }
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: .75rem; color: var(--mid);
+    letter-spacing: .06em; padding-top: .1rem;
+    text-align: right; padding-right: 1.5rem;
+    border-right: 1px solid var(--line);
+  }
+  .exp-role {
+    font-weight: 600; font-size: 1rem; margin-bottom: .2rem;
+  }
+  .exp-company {
+    font-size: .85rem; color: var(--accent2);
+    margin-bottom: .8rem; font-weight: 500;
+  }
+  .exp-list {
+    list-style: none; padding: 0;
+  }
+  .exp-list li {
+    font-size: .87rem; color: var(--mid);
+    line-height: 1.6; padding-left: 1rem;
+    position: relative; margin-bottom: .3rem;
+  }
+  .exp-list li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent); font-size: .75rem;
+  }
+
+  /* ──── EDUCACION ──── */
+  .edu-section { background: var(--card); }
+  .edu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem;
+  }
+  .edu-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 1.6rem; border-radius: 3px;
+  }
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem; color: var(--accent);
+    letter-spacing: .1em; margin-bottom: .6rem;
+  }
+  .edu-title { font-weight: 600; margin-bottom: .3rem; font-size: .96rem; }
+  .edu-inst { font-size: .83rem; color: var(--mid); }
+
+  /* ──── CONTACTO ──── */
+  .contact-section {
+    background: var(--ink); color: var(--paper);
+    text-align: center;
+  }
+  .contact-section .section-label { color: #c8b89a; }
+  .contact-section .section-title { color: var(--paper); margin: 0 auto 2rem; }
+  .contact-links {
+    display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .8rem 1.6rem;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 2px; text-decoration: none;
+    color: var(--paper); font-size: .88rem;
+    transition: all .2s;
+  }
+  .contact-link:hover {
+    background: rgba(255,255,255,.08);
+    border-color: rgba(255,255,255,.5);
+  }
+
+  /* ──── CV DOWNLOAD ──── */
+  .cv-section {
+    text-align: center;
+    padding: 5rem 3rem;
+    border-top: 1px solid var(--line);
+  }
+  .cv-section .section-label { margin-bottom: 1.2rem; }
+  .cv-box {
+    display: inline-block;
+    border: 1.5px solid var(--line);
+    padding: 3rem 4rem;
+    border-radius: 3px;
+    background: var(--card);
+  }
+  .cv-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem; margin-bottom: .5rem;
+  }
+  .cv-sub { color: var(--mid); font-size: .9rem; margin-bottom: 1.8rem; }
+
+  /* ──── FOOTER ──── */
+  footer {
+    text-align: center;
+    padding: 2rem 3rem;
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem; letter-spacing: .1em;
+    color: var(--mid);
+    border-top: 1px solid var(--line);
+  }
+
+  /* ──── RESPONSIVE ──── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; gap: 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .section-divider { margin: 0 1.5rem; }
+    .exp-item { grid-template-columns: 1fr; gap: .5rem; }
+    .exp-date { text-align: left; border-right: none; padding-right: 0; border-bottom: 1px solid var(--line); padding-bottom: .5rem; }
+    .exp-item::before { display: none; }
+    .cv-box { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">M. Coceres · Portfolio</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#cv" class="btn btn-primary" style="padding:.45rem 1.1rem;">Descargar CV</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="hero-label">Data Analyst Jr · Entre Ríos, Argentina</div>
+    <h1 class="hero-title">
+      Datos que<br><em>cuentan</em><br>historias.
+    </h1>
+    <p class="hero-bio">
+      Soy Marcia Coceres, analista de datos con formación en programación y una base sólida en gestión comercial. Transformo datos en decisiones claras usando Excel, SQL y visualización.
+    </p>
+    <div class="hero-cta">
+      <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+      <a href="#cv" class="btn btn-outline">Descargar CV</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Años en gestión y análisis</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Excel</div>
+        <div class="stat-label">Nivel avanzado</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">KPI</div>
+        <div class="stat-label">Reporting & análisis</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">SQL</div>
+        <div class="stat-label">Consultas & gestión datos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-label">Habilidades técnicas</div>
+  <h2 class="section-title">Stack de herramientas</h2>
+  <div class="skills-grid">
+    <div class="skill-item">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Excel Avanzado</div>
+      <div class="skill-desc">Tablas dinámicas, fórmulas complejas, automatización con macros, dashboards interactivos.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🗃️</div>
+      <div class="skill-name">SQL</div>
+      <div class="skill-desc">Consultas SELECT, filtros WHERE, JOIN básico, extracción y limpieza de datos relacionales.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">📈</div>
+      <div class="skill-name">Análisis de KPIs</div>
+      <div class="skill-desc">Seguimiento de ventas, rotación de inventario, reportes mensuales de ingresos y egresos.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🧹</div>
+      <div class="skill-name">Limpieza de Datos</div>
+      <div class="skill-desc">Validación, normalización y corrección de datasets para análisis confiables.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">📉</div>
+      <div class="skill-name">Visualización</div>
+      <div class="skill-desc">Gráficos claros y efectivos para comunicar insights a stakeholders no técnicos.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">📦</div>
+      <div class="skill-name">Control de Stock</div>
+      <div class="skill-desc">Gestión de inventarios, reportes de rotación, análisis de proveedores y compras.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <div class="section-label">Proyectos</div>
+  <h2 class="section-title">Trabajos destacados</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-accent"></div>
+        <div class="project-num">01 / Análisis de ventas</div>
+        <h3 class="project-title">Dashboard de Rotación de Productos</h3>
+        <p class="project-desc">Automatización del seguimiento de stock y ventas en Calzados Martino. Reducción de tiempo de reporte mensual con tablas dinámicas y alertas de stock mínimo.</p>
+      </div>
+      <div class="project-bottom" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;">
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
+          <span class="tag">Excel</span>
+          <span class="tag">Tablas dinámicas</span>
+          <span class="tag">Inventario</span>
+          <span class="tag">KPIs</span>
+        </div>
+        <a href="01-dashboard-rotacion/index.html" class="btn btn-primary" style="font-size:.75rem;padding:.4rem 1rem;margin-top:.3rem;">Ver proyecto →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-accent"></div>
+        <div class="project-num">02 / Reportería diaria</div>
+        <h3 class="project-title">Registro Financiero Operativo</h3>
+        <p class="project-desc">Sistema de registro y análisis de ventas y gastos diarios en contexto gastronómico. Consolidación de datos para planificación operativa y control de insumos.</p>
+      </div>
+      <div class="project-bottom" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;">
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
+          <span class="tag">Excel</span>
+          <span class="tag">Control de gastos</span>
+          <span class="tag">Reportes</span>
+        </div>
+        <a href="02-registro-financiero/index.html" class="btn btn-primary" style="font-size:.75rem;padding:.4rem 1rem;margin-top:.3rem;">Ver proyecto →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-accent"></div>
+        <div class="project-num">03 / Análisis comercial</div>
+        <h3 class="project-title">Análisis de Comportamiento de Clientes</h3>
+        <p class="project-desc">Seguimiento de pedidos y segmentación básica de clientes en mueblería. Identificación de patrones de compra para mejorar estrategia comercial.</p>
+      </div>
+      <div class="project-bottom" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;">
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
+          <span class="tag">SQL básico</span>
+          <span class="tag">Segmentación</span>
+          <span class="tag">Sistemas CRM</span>
+        </div>
+        <a href="03-analisis-clientes/index.html" class="btn btn-primary" style="font-size:.75rem;padding:.4rem 1rem;margin-top:.3rem;">Ver proyecto →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-accent"></div>
+        <div class="project-num">04 / En curso</div>
+        <h3 class="project-title">Proyecto de Certificación · Data Analytics</h3>
+        <p class="project-desc">Proyecto final de formación profesional en Análisis de Datos 2025. Aplicación de limpieza de datos, SQL y visualización sobre dataset real.</p>
+      </div>
+      <div class="project-bottom" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;">
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
+          <span class="tag">SQL</span>
+          <span class="tag">Visualización</span>
+          <span class="tag">Python básico</span>
+          <span class="tag">2025</span>
+        </div>
+        <a href="04-data-analytics-cert/index.html" class="btn btn-primary" style="font-size:.75rem;padding:.4rem 1rem;margin-top:.3rem;background:var(--accent2);">Ver proyecto →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EXPERIENCIA -->
+<section id="experiencia">
+  <div class="section-label">Trayectoria</div>
+  <h2 class="section-title">Experiencia laboral</h2>
+  <div class="exp-timeline">
+
+    <div class="exp-item">
+      <div class="exp-date">Dic 2023<br>Actualidad</div>
+      <div>
+        <div class="exp-role">Administración & Gestión de Datos</div>
+        <div class="exp-company">Rotisería Doña Lita</div>
+        <ul class="exp-list">
+          <li>Registro y análisis de ventas y gastos diarios</li>
+          <li>Control de insumos e inventarios con reportes periódicos</li>
+          <li>Organización de datos para planificación operativa</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Ene 2017<br>Nov 2023</div>
+      <div>
+        <div class="exp-role">Analista de Datos</div>
+        <div class="exp-company">Calzados Martino</div>
+        <ul class="exp-list">
+          <li>Análisis de rotación de productos y estrategia de precios</li>
+          <li>Gestión de stock, compras y relación con proveedores</li>
+          <li>Registro de ingresos y egresos con reportes mensuales</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Jul 2012<br>Dic 2016</div>
+      <div>
+        <div class="exp-role">Asesora Comercial</div>
+        <div class="exp-company">Sueñitos Mueblería Infantil</div>
+        <ul class="exp-list">
+          <li>Seguimiento de ventas y gestión de pedidos</li>
+          <li>Uso de sistemas comerciales y análisis básico de clientes</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCACIÓN -->
+<section class="edu-section" id="educacion">
+  <div class="section-label">Formación</div>
+  <h2 class="section-title">Educación</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-year">2025 · En curso</div>
+      <div class="edu-title">Analista de Datos</div>
+      <div class="edu-inst">Formación profesional certificada</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2022 – 2023</div>
+      <div class="edu-title">Técnico Superior en Programación</div>
+      <div class="edu-inst">Teclab</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">Continuo</div>
+      <div class="edu-title">Excel · SQL · Visualización</div>
+      <div class="edu-inst">Cursos y práctica autodirigida</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">Idiomas</div>
+      <div class="edu-title">Inglés básico</div>
+      <div class="edu-inst">Oral y escrito · En desarrollo</div>
+    </div>
+  </div>
+</section>
+
+<!-- CV DOWNLOAD -->
+<section class="cv-section" id="cv">
+  <div class="section-label">Currículum Vitae</div>
+  <div class="cv-box">
+    <div class="cv-title">Marcia Coceres</div>
+    <p class="cv-sub">Data Analyst Jr · Excel · SQL · Visualización de Datos</p>
+    <button class="btn btn-primary" onclick="downloadCV()" style="font-size:.9rem;">
+      ⬇ Descargar CV · PDF
+    </button>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact-section" id="contacto">
+  <div class="section-label">Contacto</div>
+  <h2 class="section-title">Hablemos de datos</h2>
+  <p style="color:rgba(255,255,255,.55); font-size:.95rem; max-width:40ch; margin:0 auto;">
+    Disponible para posiciones remotas y proyectos freelance en análisis de datos.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:marciacoceres9@gmail.com" class="contact-link">✉ marciacoceres9@gmail.com</a>
+    <a href="tel:+5434351213535" class="contact-link">
+      📞 +54 3435 121353
+    </a>
+    <a href="https://www.linkedin.com/in/marcia-coceres/" target="_blank" class="contact-link">
+      in LinkedIn
+    </a>
+  </div>
+</section>
+
+<footer>
+  © 2025 Marcia Coceres · Data Analyst Jr · Colonia Avellaneda, Entre Ríos
+</footer>
+
+<script>
+// Animación de barras de habilidades al hacer scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+        bar.style.animation = 'fillBar 1s ease forwards';
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.skills-grid').forEach(el => observer.observe(el));
+
+// Generar y descargar CV como PDF usando jsPDF
+async function downloadCV() {
+  const btn = document.querySelector('.cv-section .btn-primary');
+  const original = btn.textContent;
+  btn.textContent = '⏳ Generando PDF...';
+  btn.disabled = true;
+
+  // Cargar jsPDF dinámicamente
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+  const accent = [200, 75, 47];
+  const accent2 = [46, 107, 94];
+  const dark = [15, 14, 12];
+  const mid = [107, 101, 96];
+  const light = [224, 221, 213];
+
+  const W = 210, pad = 20;
+  let y = 20;
+
+  // ── CABECERA ──
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(26);
+  doc.setTextColor(...dark);
+  doc.text('Marcia Coceres', pad, y);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(...mid);
+  doc.text('Data Analyst Jr  ·  Excel  ·  SQL  ·  Visualización de Datos', pad, y + 7);
+
+  // Contacto alineado a la derecha
+  doc.setFontSize(8.5);
+  doc.text('marciacoceres9@gmail.com', W - pad, y, { align: 'right' });
+  doc.text('+54 3435 121353', W - pad, y + 5, { align: 'right' });
+  doc.text('Colonia Avellaneda, Entre Ríos', W - pad, y + 10, { align: 'right' });
+
+  y += 16;
+  doc.setDrawColor(...dark);
+  doc.setLineWidth(0.6);
+  doc.line(pad, y, W - pad, y);
+  y += 8;
+
+  function sectionTitle(title) {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(...accent);
+    doc.text(title, pad, y);
+    y += 2;
+    doc.setDrawColor(...light);
+    doc.setLineWidth(0.3);
+    doc.line(pad, y, W - pad, y);
+    y += 5;
+  }
+
+  function expBlock(role, company, date, bullets) {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    doc.setTextColor(...dark);
+    doc.text(role, pad, y);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.5);
+    doc.setTextColor(...accent2);
+    doc.text(company, pad, y + 4.5);
+    doc.setTextColor(...mid);
+    doc.setFontSize(8);
+    doc.text(date, W - pad, y, { align: 'right' });
+    y += 10;
+    doc.setTextColor(74, 69, 64);
+    doc.setFontSize(8.5);
+    bullets.forEach(b => {
+      doc.text('→  ' + b, pad + 3, y);
+      y += 4.5;
+    });
+    y += 3;
+  }
+
+  // ── PERFIL ──
+  sectionTitle('Perfil Profesional');
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.8);
+  doc.setTextColor(74, 69, 64);
+  const perfil = 'Analista de Datos Jr con formación en programación y análisis de datos, y experiencia real en gestión comercial, control de stock y análisis de ventas. Sólido manejo de Excel para automatización, limpieza y análisis. Orientada a la toma de decisiones basada en datos y mejora continua de procesos.';
+  const perfilLines = doc.splitTextToSize(perfil, W - pad * 2);
+  doc.text(perfilLines, pad, y);
+  y += perfilLines.length * 4.8 + 6;
+
+  // ── SKILLS ──
+  sectionTitle('Habilidades Técnicas');
+  const skills = ['Excel Avanzado', 'Tablas dinámicas', 'Automatización', 'SQL básico', 'Limpieza de datos', 'Validación de datos', 'Análisis de KPIs', 'Control de inventarios', 'Visualización de datos', 'Reportes gerenciales'];
+  doc.setFontSize(8.3);
+  let sx = pad, sy = y;
+  skills.forEach(s => {
+    const tw = doc.getTextWidth(s) + 6;
+    if (sx + tw > W - pad) { sx = pad; sy += 7; }
+    doc.setFillColor(244, 241, 234);
+    doc.setDrawColor(...light);
+    doc.setLineWidth(0.2);
+    doc.roundedRect(sx, sy - 4, tw, 6, 1, 1, 'FD');
+    doc.setTextColor(...mid);
+    doc.text(s, sx + 3, sy);
+    sx += tw + 3;
+  });
+  y = sy + 10;
+
+  // ── EXPERIENCIA ──
+  sectionTitle('Experiencia Laboral');
+  expBlock('Administración & Gestión de Datos', 'Rotisería Doña Lita', 'Dic 2023 – Actualidad', [
+    'Registro y análisis de ventas y gastos diarios',
+    'Control de insumos e inventarios con reportes periódicos',
+    'Organización de datos para planificación operativa'
+  ]);
+  expBlock('Analista de Datos', 'Calzados Martino', 'Ene 2017 – Nov 2023', [
+    'Análisis de rotación de productos y estrategia de precios',
+    'Gestión integral de stock, compras y relación con proveedores',
+    'Registro de ingresos y egresos con reportes mensuales'
+  ]);
+  expBlock('Asesora Comercial', 'Sueñitos Mueblería Infantil', 'Jul 2012 – Dic 2016', [
+    'Seguimiento de ventas y gestión de pedidos',
+    'Uso de sistemas comerciales y análisis básico de clientes'
+  ]);
+
+  // ── EDUCACIÓN ──
+  sectionTitle('Educación');
+  [
+    ['2025', 'Analista de Datos', 'Formación profesional · En curso'],
+    ['2022–2023', 'Técnico Superior en Programación', 'Teclab']
+  ].forEach(([yr, title, inst]) => {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(...accent);
+    doc.text(yr, pad, y);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(...dark);
+    doc.text(title, pad + 22, y);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(...mid);
+    doc.text(inst, pad + 22, y + 4);
+    y += 11;
+  });
+
+  // ── IDIOMAS ──
+  sectionTitle('Idiomas');
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.8);
+  doc.setTextColor(74, 69, 64);
+  doc.text('Español: nativo   ·   Inglés: básico (oral y escrito)', pad, y);
+  y += 12;
+
+  // ── FOOTER ──
+  doc.setDrawColor(...light);
+  doc.setLineWidth(0.3);
+  doc.line(pad, y, W - pad, y);
+  y += 5;
+  doc.setFontSize(7.5);
+  doc.setTextColor(...mid);
+  doc.text('Marcia Coceres  ·  marciacoceres9@gmail.com  ·  +54 3435 121353', W / 2, y, { align: 'center' });
+
+  doc.save('CV-Marcia-Coceres-DataAnalyst.pdf');
+
+  btn.textContent = original;
+  btn.disabled = false;
+}
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    if (document.querySelector(`script[src="${src}"]`)) return resolve();
+    const s = document.createElement('script');
+    s.src = src; s.onload = resolve; s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
+
+// Smooth reveal on scroll
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.project-card, .exp-item, .edu-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(18px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease';
+  revealObserver.observe(el);
+});
+</script>
+</body>
+</html>

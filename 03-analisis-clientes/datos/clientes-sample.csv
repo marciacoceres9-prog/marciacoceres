@@ -1,0 +1,21 @@
+cliente_id,nombre,ciudad,pedidos,total_gastado,ticket_promedio,ultima_compra,dias_inactivo,segmento
+C001,García Laura,Paraná,8,142500,17812,2016-11-15,42,Frecuente
+C002,Martínez Juan,Concordia,5,98700,19740,2016-10-28,60,Frecuente
+C003,López Ana,Colonia Avellaneda,6,115300,19216,2016-12-01,29,Frecuente
+C004,Rodríguez Carlos,Paraná,3,54200,18066,2016-09-15,107,Ocasional
+C005,Fernández María,Concordia,2,38900,19450,2016-08-20,133,Ocasional
+C006,Sánchez Roberto,Gualeguaychú,7,128000,18285,2016-11-30,31,Frecuente
+C007,Díaz Silvia,Paraná,1,22500,22500,2016-07-10,174,Único
+C008,Torres Pablo,La Paz,4,72600,18150,2016-10-05,87,Ocasional
+C009,Ramírez Elena,Concordia,5,91200,18240,2016-12-10,21,Frecuente
+C010,Flores Jorge,Colonia Avellaneda,2,41800,20900,2016-06-25,188,Ocasional
+C011,Acosta Patricia,Paraná,9,163400,18155,2016-12-05,26,Frecuente
+C012,Moreno Diego,Gualeguaychú,1,18900,18900,2016-05-12,232,Único
+C013,Jiménez Carmen,Concordia,3,57100,19033,2016-09-28,94,Ocasional
+C014,Herrera Luis,Paraná,6,108600,18100,2016-11-20,41,Frecuente
+C015,Castro Valeria,La Paz,2,39500,19750,2016-08-05,148,Ocasional
+C016,Ortiz Marcelo,Colonia Avellaneda,4,76200,19050,2016-10-15,77,Ocasional
+C017,Ruiz Adriana,Paraná,1,21000,21000,2016-04-18,256,Único
+C018,Mendoza Ricardo,Concordia,5,94800,18960,2016-11-08,53,Frecuente
+C019,Vargas Claudia,Gualeguaychú,3,55400,18466,2016-09-20,102,Ocasional
+C020,Reyes Gustavo,Paraná,2,43200,21600,2016-07-30,153,Ocasional

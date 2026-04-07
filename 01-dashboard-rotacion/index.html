@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Rotación de Productos · Marcia Coceres</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #faf8f3;
+    --accent: #c84b2f;
+    --accent2: #2e6b5e;
+    --mid: #6b6560;
+    --line: #e0ddd5;
+    --card: #f4f1ea;
+    --warn: #d4821a;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); }
+
+  header {
+    padding: 2rem 3rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .header-label {
+    font-family: 'DM Mono', monospace; font-size: .7rem;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: .5rem;
+  }
+  h1 { font-family: 'DM Serif Display', serif; font-size: 1.9rem; line-height: 1.1; }
+  .header-meta {
+    font-family: 'DM Mono', monospace; font-size: .72rem;
+    color: var(--mid); text-align: right; line-height: 1.8;
+  }
+
+  .container { padding: 2.5rem 3rem; }
+
+  /* KPI STRIP */
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem; margin-bottom: 2.5rem;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--line);
+    padding: 1.4rem 1.6rem; border-radius: 3px; position: relative; overflow: hidden;
+    opacity: 0; animation: fadeUp .4s ease forwards;
+  }
+  .kpi:nth-child(1) { animation-delay: .05s; }
+  .kpi:nth-child(2) { animation-delay: .1s; }
+  .kpi:nth-child(3) { animation-delay: .15s; }
+  .kpi:nth-child(4) { animation-delay: .2s; }
+  .kpi::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 3px; height: 100%; background: var(--accent);
+  }
+  .kpi:nth-child(2)::after, .kpi:nth-child(4)::after { background: var(--accent2); }
+  .kpi-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem; line-height: 1; margin-bottom: .35rem;
+  }
+  .kpi-label {
+    font-family: 'DM Mono', monospace; font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--mid);
+  }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+  /* GRID 2-COL */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } .container { padding: 1.5rem; } header { padding: 1.5rem; } }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 3px; padding: 1.6rem;
+  }
+  .panel-title {
+    font-family: 'DM Mono', monospace; font-size: .72rem;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--mid);
+    margin-bottom: 1.4rem; display: flex; justify-content: space-between; align-items: center;
+  }
+  .panel-title span { font-size: .65rem; color: var(--accent); }
+
+  /* BARS */
+  .bar-row { display: flex; align-items: center; gap: .8rem; margin-bottom: .9rem; }
+  .bar-label { font-size: .8rem; min-width: 160px; color: var(--ink); }
+  .bar-track { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; background: var(--accent); animation: grow .8s ease forwards; transform-origin: left; transform: scaleX(0); }
+  .bar-val { font-family: 'DM Mono', monospace; font-size: .72rem; color: var(--mid); min-width: 36px; text-align: right; }
+  @keyframes grow { to { transform: scaleX(1); } }
+
+  /* TABLE */
+  .data-table { width: 100%; border-collapse: collapse; font-size: .83rem; }
+  .data-table th {
+    font-family: 'DM Mono', monospace; font-size: .65rem; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--mid); text-align: left;
+    padding: .6rem .8rem; border-bottom: 2px solid var(--line);
+  }
+  .data-table td { padding: .65rem .8rem; border-bottom: 1px solid var(--line); }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--paper); }
+  .badge {
+    display: inline-block; padding: .15rem .5rem;
+    font-family: 'DM Mono', monospace; font-size: .62rem; border-radius: 2px;
+  }
+  .badge-warn { background: #fef3e2; color: var(--warn); }
+  .badge-ok { background: #e8f2ef; color: var(--accent2); }
+
+  /* PIE-LIKE chart using CSS conic-gradient */
+  .donut-wrap { display: flex; align-items: center; gap: 1.5rem; }
+  .donut { width: 120px; height: 120px; border-radius: 50%; flex-shrink: 0; }
+  .legend { flex: 1; }
+  .legend-item { display: flex; align-items: center; gap: .6rem; margin-bottom: .55rem; font-size: .8rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* MONTH SELECTOR */
+  .filter-row { display: flex; gap: .5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .filter-btn {
+    font-family: 'DM Mono', monospace; font-size: .7rem; letter-spacing: .08em;
+    padding: .4rem .9rem; border: 1px solid var(--line); background: var(--paper);
+    border-radius: 2px; cursor: pointer; transition: all .15s; color: var(--mid);
+  }
+  .filter-btn:hover, .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  footer {
+    text-align: center; padding: 2rem;
+    font-family: 'DM Mono', monospace; font-size: .68rem; color: var(--mid);
+    border-top: 1px solid var(--line);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="header-label">Proyecto 01 · Análisis de Ventas</div>
+    <h1>Dashboard de<br>Rotación de Productos</h1>
+  </div>
+  <div class="header-meta">
+    Calzados Martino · 2017–2023<br>
+    Excel + Tablas Dinámicas · KPIs<br>
+    <strong style="color:var(--accent)">Marcia Coceres</strong>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- FILTER -->
+  <div class="filter-row" id="filterRow">
+    <button class="filter-btn active" onclick="setFilter('todos')">Todos los meses</button>
+    <button class="filter-btn" onclick="setFilter('Ene-2024')">Ene</button>
+    <button class="filter-btn" onclick="setFilter('Feb-2024')">Feb</button>
+    <button class="filter-btn" onclick="setFilter('Mar-2024')">Mar</button>
+    <button class="filter-btn" onclick="setFilter('Abr-2024')">Abr</button>
+    <button class="filter-btn" onclick="setFilter('May-2024')">May</button>
+    <button class="filter-btn" onclick="setFilter('Jun-2024')">Jun</button>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-strip" id="kpiStrip">
+    <div class="kpi"><div class="kpi-num" id="kpiTotal">0</div><div class="kpi-label">Unidades Vendidas</div></div>
+    <div class="kpi"><div class="kpi-num" id="kpiAlertas">0</div><div class="kpi-label">Alertas Stock Mínimo</div></div>
+    <div class="kpi"><div class="kpi-num" id="kpiProductos">6</div><div class="kpi-label">Productos Activos</div></div>
+    <div class="kpi"><div class="kpi-num" id="kpiMargen">0%</div><div class="kpi-label">Margen Promedio</div></div>
+  </div>
+
+  <div class="grid-2">
+    <!-- TOP PRODUCTOS -->
+    <div class="panel">
+      <div class="panel-title">Top Productos por Ventas <span id="mesLabel">· Todos</span></div>
+      <div id="topProductos"></div>
+    </div>
+
+    <!-- DISTRIBUCIÓN CATEGORÍA -->
+    <div class="panel">
+      <div class="panel-title">Distribución por Categoría</div>
+      <div class="donut-wrap">
+        <div class="donut" id="donut"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA DETALLE -->
+  <div class="panel">
+    <div class="panel-title">Detalle de Stock <span id="tableMonthLabel">· Últimos 6 meses</span></div>
+    <div style="overflow-x:auto">
+      <table class="data-table" id="dataTable">
+        <thead>
+          <tr>
+            <th>Mes</th>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Stock Inicial</th>
+            <th>Vendidas</th>
+            <th>Stock Final</th>
+            <th>Margen</th>
+            <th>Alerta</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Proyecto 01 · Dashboard de Rotación de Productos · <a href="../../index.html">← Volver al Portfolio</a> · Marcia Coceres
+</footer>
+
+<script>
+const rawData = [
+  {mes:"Ene-2024",producto:"Zapatilla Running Pro",categoria:"Running",stock_inicial:80,vendidas:52,stock_final:28,costo:4500,venta:8900,alerta:"SI"},
+  {mes:"Ene-2024",producto:"Mocasín Cuero Hombre",categoria:"Vestir",stock_inicial:45,vendidas:18,stock_final:27,costo:6200,venta:12500,alerta:"NO"},
+  {mes:"Ene-2024",producto:"Sandalia Verano Dama",categoria:"Casual",stock_inicial:120,vendidas:98,stock_final:22,costo:2800,venta:5500,alerta:"SI"},
+  {mes:"Ene-2024",producto:"Bota Invierno Infantil",categoria:"Infantil",stock_inicial:60,vendidas:12,stock_final:48,costo:3100,venta:6800,alerta:"NO"},
+  {mes:"Ene-2024",producto:"Zapatilla Urbana Blanca",categoria:"Casual",stock_inicial:95,vendidas:74,stock_final:21,costo:3900,venta:7200,alerta:"SI"},
+  {mes:"Ene-2024",producto:"Stiletto Cuero Negro",categoria:"Vestir",stock_inicial:35,vendidas:9,stock_final:26,costo:7500,venta:15900,alerta:"NO"},
+  {mes:"Feb-2024",producto:"Zapatilla Running Pro",categoria:"Running",stock_inicial:78,vendidas:61,stock_final:17,costo:4500,venta:8900,alerta:"SI"},
+  {mes:"Feb-2024",producto:"Mocasín Cuero Hombre",categoria:"Vestir",stock_inicial:47,vendidas:22,stock_final:25,costo:6200,venta:12500,alerta:"NO"},
+  {mes:"Feb-2024",producto:"Sandalia Verano Dama",categoria:"Casual",stock_inicial:102,vendidas:88,stock_final:14,costo:2800,venta:5500,alerta:"SI"},
+  {mes:"Feb-2024",producto:"Bota Invierno Infantil",categoria:"Infantil",stock_inicial:58,vendidas:8,stock_final:50,costo:3100,venta:6800,alerta:"NO"},
+  {mes:"Feb-2024",producto:"Zapatilla Urbana Blanca",categoria:"Casual",stock_inicial:71,vendidas:55,stock_final:16,costo:3900,venta:7200,alerta:"SI"},
+  {mes:"Feb-2024",producto:"Stiletto Cuero Negro",categoria:"Vestir",stock_inicial:36,vendidas:14,stock_final:22,costo:7500,venta:15900,alerta:"SI"},
+  {mes:"Mar-2024",producto:"Zapatilla Running Pro",categoria:"Running",stock_inicial:67,vendidas:48,stock_final:19,costo:4500,venta:8900,alerta:"SI"},
+  {mes:"Mar-2024",producto:"Mocasín Cuero Hombre",categoria:"Vestir",stock_inicial:55,vendidas:19,stock_final:36,costo:6200,venta:12500,alerta:"NO"},
+  {mes:"Mar-2024",producto:"Sandalia Verano Dama",categoria:"Casual",stock_inicial:64,vendidas:41,stock_final:23,costo:2800,venta:5500,alerta:"SI"},
+  {mes:"Mar-2024",producto:"Bota Invierno Infantil",categoria:"Infantil",stock_inicial:80,vendidas:25,stock_final:55,costo:3100,venta:6800,alerta:"NO"},
+  {mes:"Mar-2024",producto:"Zapatilla Urbana Blanca",categoria:"Casual",stock_inicial:66,vendidas:38,stock_final:28,costo:3900,venta:7200,alerta:"NO"},
+  {mes:"Mar-2024",producto:"Stiletto Cuero Negro",categoria:"Vestir",stock_inicial:42,vendidas:17,stock_final:25,costo:7500,venta:15900,alerta:"NO"},
+  {mes:"Abr-2024",producto:"Zapatilla Running Pro",categoria:"Running",stock_inicial:69,vendidas:44,stock_final:25,costo:4500,venta:8900,alerta:"NO"},
+  {mes:"Abr-2024",producto:"Mocasín Cuero Hombre",categoria:"Vestir",stock_inicial:56,vendidas:21,stock_final:35,costo:6200,venta:12500,alerta:"NO"},
+  {mes:"Abr-2024",producto:"Sandalia Verano Dama",categoria:"Casual",stock_inicial:43,vendidas:15,stock_final:28,costo:2800,venta:5500,alerta:"NO"},
+  {mes:"Abr-2024",producto:"Bota Invierno Infantil",categoria:"Infantil",stock_inicial:85,vendidas:38,stock_final:47,costo:3100,venta:6800,alerta:"NO"},
+  {mes:"Abr-2024",producto:"Zapatilla Urbana Blanca",categoria:"Casual",stock_inicial:78,vendidas:52,stock_final:26,costo:3900,venta:7200,alerta:"NO"},
+  {mes:"Abr-2024",producto:"Stiletto Cuero Negro",categoria:"Vestir",stock_inicial:45,vendidas:11,stock_final:34,costo:7500,venta:15900,alerta:"NO"},
+  {mes:"May-2024",producto:"Zapatilla Running Pro",categoria:"Running",stock_inicial:75,vendidas:56,stock_final:19,costo:4500,venta:8900,alerta:"SI"},
+  {mes:"May-2024",producto:"Mocasín Cuero Hombre",categoria:"Vestir",stock_inicial:55,vendidas:28,stock_final:27,costo:6200,venta:12500,alerta:"NO"},
+  {mes:"May-2024",producto:"Sandalia Verano Dama",categoria:"Casual",stock_inicial:48,vendidas:12,stock_final:36,costo:2800,venta:5500,alerta:"NO"},
+  {mes:"May-2024",producto:"Bota Invierno Infantil",categoria:"Infantil",stock_inicial:107,vendidas:62,stock_final:45,costo:3100,venta:6800,alerta:"NO"},
+  {mes:"May-2024",producto:"Zapatilla Urbana Blanca",categoria:"Casual",stock_inicial:76,vendidas:49,stock_final:27,costo:3900,venta:7200,alerta:"NO"},
+  {mes:"May-2024",producto:"Stiletto Cuero Negro",categoria:"Vestir",stock_inicial:54,vendidas:18,stock_final:36,costo:7500,venta:15900,alerta:"NO"},
+  {mes:"Jun-2024",producto:"Zapatilla Running Pro",categoria:"Running",stock_inicial:69,vendidas:51,stock_final:18,costo:4500,venta:8900,alerta:"SI"},
+  {mes:"Jun-2024",producto:"Mocasín Cuero Hombre",categoria:"Vestir",stock_inicial:57,vendidas:24,stock_final:33,costo:6200,venta:12500,alerta:"NO"},
+  {mes:"Jun-2024",producto:"Sandalia Verano Dama",categoria:"Casual",stock_inicial:46,vendidas:11,stock_final:35,costo:2800,venta:5500,alerta:"NO"},
+  {mes:"Jun-2024",producto:"Bota Invierno Infantil",categoria:"Infantil",stock_inicial:125,vendidas:78,stock_final:47,costo:3100,venta:6800,alerta:"NO"},
+  {mes:"Jun-2024",producto:"Zapatilla Urbana Blanca",categoria:"Casual",stock_inicial:77,vendidas:53,stock_final:24,costo:3900,venta:7200,alerta:"SI"},
+  {mes:"Jun-2024",producto:"Stiletto Cuero Negro",categoria:"Vestir",stock_inicial:56,vendidas:16,stock_final:40,costo:7500,venta:15900,alerta:"NO"},
+];
+
+const catColors = {Running:'#c84b2f', Vestir:'#2e6b5e', Casual:'#d4821a', Infantil:'#5b4a8a'};
+let activeFilter = 'todos';
+
+function filtered() {
+  return activeFilter === 'todos' ? rawData : rawData.filter(d => d.mes === activeFilter);
+}
+
+function setFilter(f) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  render();
+}
+
+function render() {
+  const data = filtered();
+  const totalVendidas = data.reduce((a,d) => a+d.vendidas, 0);
+  const alertas = data.filter(d => d.alerta === 'SI').length;
+  const avgMargen = data.reduce((a,d) => a + Math.round((d.venta - d.costo)/d.costo*100), 0) / data.length;
+
+  document.getElementById('kpiTotal').textContent = totalVendidas.toLocaleString('es');
+  document.getElementById('kpiAlertas').textContent = alertas;
+  document.getElementById('kpiMargen').textContent = Math.round(avgMargen) + '%';
+  document.getElementById('mesLabel').textContent = activeFilter === 'todos' ? '· Todos los meses' : '· ' + activeFilter;
+  document.getElementById('tableMonthLabel').textContent = activeFilter === 'todos' ? '· Últimos 6 meses' : '· ' + activeFilter;
+
+  // Top productos
+  const byProd = {};
+  data.forEach(d => { byProd[d.producto] = (byProd[d.producto]||0) + d.vendidas; });
+  const sorted = Object.entries(byProd).sort((a,b)=>b[1]-a[1]);
+  const max = sorted[0][1];
+  document.getElementById('topProductos').innerHTML = sorted.map(([prod, qty], i) => `
+    <div class="bar-row">
+      <div class="bar-label" style="font-size:.75rem">${prod}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${qty/max*100}%; animation-delay:${i*.1}s; background:${i===0?'var(--accent)':'var(--accent2)'}"></div></div>
+      <div class="bar-val">${qty}</div>
+    </div>`).join('');
+
+  // Donut
+  const byCat = {};
+  data.forEach(d => { byCat[d.categoria] = (byCat[d.categoria]||0) + d.vendidas; });
+  const total = Object.values(byCat).reduce((a,b)=>a+b,0);
+  let pct = 0;
+  const stops = Object.entries(byCat).map(([cat, qty]) => {
+    const p = qty/total*100;
+    const s = `${catColors[cat]||'#999'} ${pct}% ${pct+p}%`;
+    pct += p; return s;
+  });
+  document.getElementById('donut').style.background = `conic-gradient(${stops.join(',')})`;
+  document.getElementById('legend').innerHTML = Object.entries(byCat).map(([cat,qty]) => `
+    <div class="legend-item">
+      <div class="dot" style="background:${catColors[cat]||'#999'}"></div>
+      <span style="flex:1">${cat}</span>
+      <span style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--mid)">${Math.round(qty/total*100)}%</span>
+    </div>`).join('');
+
+  // Table
+  document.getElementById('tableBody').innerHTML = data.map(d => `
+    <tr>
+      <td style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--mid)">${d.mes}</td>
+      <td style="font-weight:500">${d.producto}</td>
+      <td><span style="font-size:.72rem;color:${catColors[d.categoria]||'#999'};font-weight:600">${d.categoria}</span></td>
+      <td style="text-align:center">${d.stock_inicial}</td>
+      <td style="text-align:center;font-weight:600">${d.vendidas}</td>
+      <td style="text-align:center">${d.stock_final}</td>
+      <td style="text-align:center;font-family:'DM Mono',monospace;font-size:.75rem">${Math.round((d.venta-d.costo)/d.costo*100)}%</td>
+      <td><span class="badge ${d.alerta==='SI'?'badge-warn':'badge-ok'}">${d.alerta==='SI'?'⚠ Bajo':'✓ OK'}</span></td>
+    </tr>`).join('');
+}
+
+render();
+</script>
+</body>
+</html>

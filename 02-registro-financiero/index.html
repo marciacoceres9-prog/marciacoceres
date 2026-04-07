@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro Financiero Operativo · Marcia Coceres</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0f0e0c; --paper:#faf8f3; --accent:#c84b2f; --accent2:#2e6b5e; --mid:#6b6560; --line:#e0ddd5; --card:#f4f1ea; }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink)}
+
+  header{padding:2rem 3rem 1.5rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem}
+  .header-label{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+  h1{font-family:'DM Serif Display',serif;font-size:1.9rem;line-height:1.1}
+  .header-meta{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--mid);text-align:right;line-height:1.8}
+
+  .container{padding:2.5rem 3rem}
+  @media(max-width:760px){.container{padding:1.5rem}header{padding:1.5rem}.grid-2{grid-template-columns:1fr!important}}
+
+  .kpi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2.5rem}
+  .kpi{background:var(--card);border:1px solid var(--line);padding:1.4rem 1.6rem;border-radius:3px;position:relative;overflow:hidden;opacity:0;animation:fadeUp .4s ease forwards}
+  .kpi:nth-child(1){animation-delay:.05s}.kpi:nth-child(2){animation-delay:.1s}.kpi:nth-child(3){animation-delay:.15s}.kpi:nth-child(4){animation-delay:.2s}
+  .kpi::after{content:'';position:absolute;bottom:0;left:0;width:3px;height:100%;background:var(--accent)}
+  .kpi:nth-child(2)::after,.kpi:nth-child(4)::after{background:var(--accent2)}
+  .kpi-num{font-family:'DM Serif Display',serif;font-size:1.9rem;line-height:1;margin-bottom:.35rem}
+  .kpi-label{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:1.6rem}
+  .panel-title{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:1.4rem}
+
+  /* BAR CHART */
+  .chart-bars{display:flex;align-items:flex-end;gap:4px;height:160px;padding-top:.5rem}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .bar-seg{width:100%;border-radius:2px 2px 0 0;transition:opacity .2s;cursor:default;position:relative}
+  .bar-seg:hover::after{content:attr(data-tip);position:absolute;bottom:105%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.25rem .5rem;border-radius:2px;font-family:'DM Mono',monospace;font-size:.62rem;white-space:nowrap;z-index:10}
+  .bar-x{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--mid);letter-spacing:.04em;margin-top:4px;text-align:center}
+
+  /* WEEK BARS */
+  .week-row{display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem}
+  .week-label{font-size:.78rem;min-width:70px;color:var(--ink)}
+  .week-track{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+  .week-fill{height:100%;border-radius:4px;background:var(--accent2);animation:grow .7s ease forwards;transform-origin:left;transform:scaleX(0)}
+  .week-val{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--mid);min-width:60px;text-align:right}
+  @keyframes grow{to{transform:scaleX(1)}}
+
+  /* TABLE */
+  .data-table{width:100%;border-collapse:collapse;font-size:.82rem}
+  .data-table th{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);text-align:left;padding:.55rem .7rem;border-bottom:2px solid var(--line)}
+  .data-table td{padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+  .data-table tr:last-child td{border-bottom:none}
+  .data-table tr:hover td{background:var(--paper)}
+  .pos{color:var(--accent2);font-weight:600}.neg{color:var(--accent);font-weight:600}
+
+  footer{text-align:center;padding:2rem;font-family:'DM Mono',monospace;font-size:.68rem;color:var(--mid);border-top:1px solid var(--line)}
+  footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="header-label">Proyecto 02 · Reportería Diaria</div>
+    <h1>Registro Financiero<br>Operativo</h1>
+  </div>
+  <div class="header-meta">
+    Rotisería Doña Lita · 2023–Actualidad<br>
+    Excel · Control de gastos · Reportes<br>
+    <strong style="color:var(--accent)">Marcia Coceres</strong>
+  </div>
+</header>
+
+<div class="container">
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-num" id="k1">$0</div><div class="kpi-label">Ventas Totales (Jun)</div></div>
+    <div class="kpi"><div class="kpi-num" id="k2">$0</div><div class="kpi-label">Ganancia Neta</div></div>
+    <div class="kpi"><div class="kpi-num" id="k3">0%</div><div class="kpi-label">Margen Promedio</div></div>
+    <div class="kpi"><div class="kpi-num" id="k4">$0</div><div class="kpi-label">Mejor Día</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">Ventas vs Egresos · Semana a semana</div>
+      <div class="chart-bars" id="chartBars"></div>
+      <div style="display:flex;gap:1rem;margin-top:.8rem">
+        <div style="display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:var(--mid)"><div style="width:10px;height:10px;border-radius:1px;background:var(--accent2)"></div>Ventas</div>
+        <div style="display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:var(--mid)"><div style="width:10px;height:10px;border-radius:1px;background:var(--accent)"></div>Egresos</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Promedio de Ventas por Día de la Semana</div>
+      <div id="weekBars"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Detalle Diario · Junio 2024</div>
+    <div style="overflow-x:auto;max-height:380px;overflow-y:auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Fecha</th><th>Día</th><th>Ventas</th><th>Insumos</th><th>Personal</th><th>Otros</th><th>Ganancia</th><th>Margen</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Proyecto 02 · Registro Financiero Operativo · <a href="../../index.html">← Volver al Portfolio</a> · Marcia Coceres
+</footer>
+
+<script>
+const data = [
+  {f:"01/06",dia:"Sábado",v:28500,ins:9200,per:4500,ot:800},
+  {f:"02/06",dia:"Domingo",v:32000,ins:10500,per:4500,ot:600},
+  {f:"03/06",dia:"Lunes",v:18200,ins:6100,per:4500,ot:400},
+  {f:"04/06",dia:"Martes",v:16800,ins:5500,per:4500,ot:350},
+  {f:"05/06",dia:"Miérc.",v:19500,ins:6400,per:4500,ot:420},
+  {f:"06/06",dia:"Jueves",v:21000,ins:7100,per:4500,ot:380},
+  {f:"07/06",dia:"Viernes",v:26500,ins:8800,per:4500,ot:700},
+  {f:"08/06",dia:"Sábado",v:30200,ins:9800,per:4500,ot:850},
+  {f:"09/06",dia:"Domingo",v:34500,ins:11200,per:4500,ot:620},
+  {f:"10/06",dia:"Lunes",v:17500,ins:5800,per:4500,ot:390},
+  {f:"11/06",dia:"Martes",v:15900,ins:5200,per:4500,ot:310},
+  {f:"12/06",dia:"Miérc.",v:20100,ins:6600,per:4500,ot:440},
+  {f:"13/06",dia:"Jueves",v:22500,ins:7400,per:4500,ot:410},
+  {f:"14/06",dia:"Viernes",v:27800,ins:9100,per:4500,ot:720},
+  {f:"15/06",dia:"Sábado",v:31500,ins:10200,per:4500,ot:900},
+  {f:"16/06",dia:"Domingo",v:29800,ins:9600,per:4500,ot:580},
+  {f:"17/06",dia:"Lunes",v:16200,ins:5300,per:4500,ot:360},
+  {f:"18/06",dia:"Martes",v:18500,ins:6100,per:4500,ot:420},
+  {f:"19/06",dia:"Miérc.",v:21500,ins:7000,per:4500,ot:460},
+  {f:"20/06",dia:"Jueves",v:24000,ins:7900,per:4500,ot:430},
+  {f:"21/06",dia:"Viernes",v:29500,ins:9600,per:4500,ot:780},
+  {f:"22/06",dia:"Sábado",v:33200,ins:10800,per:4500,ot:880},
+  {f:"23/06",dia:"Domingo",v:35800,ins:11600,per:4500,ot:650},
+  {f:"24/06",dia:"Lunes",v:19000,ins:6200,per:4500,ot:380},
+  {f:"25/06",dia:"Martes",v:17800,ins:5800,per:4500,ot:340},
+  {f:"26/06",dia:"Miérc.",v:22000,ins:7200,per:4500,ot:470},
+  {f:"27/06",dia:"Jueves",v:23500,ins:7700,per:4500,ot:440},
+  {f:"28/06",dia:"Viernes",v:28500,ins:9300,per:4500,ot:750},
+  {f:"29/06",dia:"Sábado",v:32800,ins:10600,per:4500,ot:920},
+  {f:"30/06",dia:"Domingo",v:30500,ins:9900,per:4500,ot:590},
+];
+
+const $ = id => document.getElementById(id);
+const fmt = n => '$' + n.toLocaleString('es-AR');
+const pct = (g,v) => Math.round(g/v*100);
+
+// KPIs
+const totalV = data.reduce((a,d)=>a+d.v,0);
+const totalG = data.reduce((a,d)=>a+(d.v-d.ins-d.per-d.ot),0);
+const avgM = Math.round(data.reduce((a,d)=>a+pct(d.v-d.ins-d.per-d.ot,d.v),0)/data.length);
+const bestDay = data.reduce((a,d)=>d.v>a.v?d:a,data[0]);
+$('k1').textContent = fmt(totalV);
+$('k2').textContent = fmt(totalG);
+$('k3').textContent = avgM + '%';
+$('k4').textContent = fmt(bestDay.v);
+
+// Semanas chart (7 groups)
+const weeks = [[0,6],[7,13],[14,20],[21,27],[28,29]];
+const weekLabels = ['Sem 1','Sem 2','Sem 3','Sem 4','Sem 5'];
+const maxV = Math.max(...weeks.map(([a,b])=>data.slice(a,b+1).reduce((s,d)=>s+d.v,0)));
+$('chartBars').innerHTML = weeks.map(([a,b],i) => {
+  const ventas = data.slice(a,b+1).reduce((s,d)=>s+d.v,0);
+  const egresos = data.slice(a,b+1).reduce((s,d)=>s+(d.ins+d.per+d.ot),0);
+  const hV = Math.round(ventas/maxV*140);
+  const hE = Math.round(egresos/maxV*140);
+  return `<div class="bar-col">
+    <div style="display:flex;align-items:flex-end;gap:2px;height:140px">
+      <div class="bar-seg" style="height:${hV}px;background:var(--accent2)" data-tip="${fmt(ventas)}"></div>
+      <div class="bar-seg" style="height:${hE}px;background:var(--accent);opacity:.7" data-tip="${fmt(egresos)}"></div>
+    </div>
+    <div class="bar-x">${weekLabels[i]}</div>
+  </div>`;
+}).join('');
+
+// Day of week averages
+const days = ['Lunes','Martes','Miérc.','Jueves','Viernes','Sábado','Domingo'];
+const dayAvg = days.map(d => {
+  const ds = data.filter(r => r.dia === d);
+  return { d, avg: ds.length ? Math.round(ds.reduce((a,r)=>a+r.v,0)/ds.length) : 0 };
+});
+const maxAvg = Math.max(...dayAvg.map(d=>d.avg));
+$('weekBars').innerHTML = dayAvg.map((d,i) => `
+  <div class="week-row">
+    <div class="week-label">${d.d}</div>
+    <div class="week-track"><div class="week-fill" style="width:${d.avg/maxAvg*100}%;animation-delay:${i*.07}s"></div></div>
+    <div class="week-val">${fmt(d.avg)}</div>
+  </div>`).join('');
+
+// Table
+$('tableBody').innerHTML = data.map(d => {
+  const g = d.v-d.ins-d.per-d.ot;
+  const m = pct(g,d.v);
+  return `<tr>
+    <td style="font-family:'DM Mono',monospace;font-size:.72rem">${d.f}</td>
+    <td style="font-size:.8rem;color:var(--mid)">${d.dia}</td>
+    <td style="font-weight:600">${fmt(d.v)}</td>
+    <td style="font-size:.8rem;color:var(--mid)">${fmt(d.ins)}</td>
+    <td style="font-size:.8rem;color:var(--mid)">${fmt(d.per)}</td>
+    <td style="font-size:.8rem;color:var(--mid)">${fmt(d.ot)}</td>
+    <td class="${g>0?'pos':'neg'}">${fmt(g)}</td>
+    <td style="font-family:'DM Mono',monospace;font-size:.75rem;color:${m>40?'var(--accent2)':'var(--mid)'}">${m}%</td>
+  </tr>`;
+}).join('');
+</script>
+</body>
+</html>

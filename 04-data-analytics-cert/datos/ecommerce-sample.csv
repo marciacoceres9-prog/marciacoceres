@@ -1,0 +1,61 @@
+pedido_id,cliente_id,fecha_pedido,categoria,ciudad,monto,dias_entrega,estado
+P001,CL042,2024-01-08,Electrónica,Buenos Aires,45200,2,Completado
+P002,CL017,2024-01-12,Ropa,Córdoba,8900,3,Completado
+P003,CL083,2024-01-15,Hogar,Rosario,22500,4,Completado
+P004,CL029,2024-01-19,Electrónica,Mendoza,67800,2,Completado
+P005,CL055,2024-01-22,Juguetes,Buenos Aires,15600,1,Completado
+P006,CL011,2024-02-03,Ropa,Córdoba,12300,3,Completado
+P007,CL067,2024-02-07,Hogar,Buenos Aires,31200,2,Completado
+P008,CL038,2024-02-14,Electrónica,Rosario,89500,3,Completado
+P009,CL092,2024-02-18,Juguetes,Mendoza,9800,1,Completado
+P010,CL024,2024-02-21,Ropa,Buenos Aires,18700,2,Completado
+P011,CL046,2024-03-05,Electrónica,Córdoba,52300,2,Completado
+P012,CL019,2024-03-09,Hogar,Buenos Aires,27800,3,Completado
+P013,CL073,2024-03-15,Ropa,Rosario,14500,4,Completado
+P014,CL061,2024-03-20,Juguetes,Buenos Aires,21900,2,Completado
+P015,CL034,2024-03-25,Electrónica,Mendoza,43700,1,Completado
+P016,CL088,2024-04-02,Hogar,Córdoba,35600,3,Completado
+P017,CL015,2024-04-08,Ropa,Buenos Aires,9200,2,Completado
+P018,CL052,2024-04-14,Electrónica,Rosario,76400,4,Completado
+P019,CL028,2024-04-19,Juguetes,Buenos Aires,11300,1,Completado
+P020,CL071,2024-04-25,Hogar,Mendoza,29100,2,Completado
+P021,CL043,2024-05-06,Ropa,Córdoba,16800,3,Completado
+P022,CL059,2024-05-12,Electrónica,Buenos Aires,58900,2,Completado
+P023,CL022,2024-05-18,Juguetes,Rosario,13400,1,Completado
+P024,CL076,2024-05-23,Hogar,Buenos Aires,41200,3,Completado
+P025,CL037,2024-05-29,Ropa,Mendoza,7600,2,Completado
+P026,CL064,2024-06-04,Electrónica,Córdoba,94200,2,Completado
+P027,CL031,2024-06-10,Hogar,Buenos Aires,33500,4,Completado
+P028,CL085,2024-06-16,Ropa,Rosario,11900,3,Completado
+P029,CL048,2024-06-22,Juguetes,Buenos Aires,18700,1,Completado
+P030,CL013,2024-06-28,Electrónica,Mendoza,71300,2,Completado
+P031,CL069,2024-07-04,Hogar,Córdoba,28400,3,Completado
+P032,CL025,2024-07-10,Ropa,Buenos Aires,14100,2,Completado
+P033,CL091,2024-07-16,Electrónica,Rosario,63500,1,Completado
+P034,CL057,2024-07-22,Juguetes,Buenos Aires,22800,2,Completado
+P035,CL040,2024-07-28,Hogar,Mendoza,37900,4,Completado
+P036,CL016,2024-08-03,Ropa,Córdoba,9800,3,Completado
+P037,CL072,2024-08-09,Electrónica,Buenos Aires,81700,2,Completado
+P038,CL044,2024-08-15,Juguetes,Rosario,16200,1,Completado
+P039,CL086,2024-08-21,Hogar,Buenos Aires,44600,3,Completado
+P040,CL020,2024-08-27,Ropa,Mendoza,12500,2,Completado
+P041,CL063,2024-09-02,Electrónica,Córdoba,55800,2,Completado
+P042,CL035,2024-09-08,Hogar,Buenos Aires,31700,4,Completado
+P043,CL079,2024-09-14,Ropa,Rosario,8400,3,Completado
+P044,CL021,2024-09-20,Juguetes,Buenos Aires,19500,1,Completado
+P045,CL047,2024-09-26,Electrónica,Mendoza,68900,2,Completado
+P046,CL012,2024-10-03,Hogar,Córdoba,38200,3,Completado
+P047,CL068,2024-10-09,Ropa,Buenos Aires,15700,2,Completado
+P048,CL089,2024-10-15,Electrónica,Rosario,102400,2,Completado
+P049,CL033,2024-10-21,Juguetes,Buenos Aires,28300,1,Completado
+P050,CL056,2024-10-27,Hogar,Mendoza,49800,3,Completado
+P051,CL023,2024-11-02,Ropa,Córdoba,21600,4,Completado
+P052,CL074,2024-11-08,Electrónica,Buenos Aires,118500,2,Completado
+P053,CL039,2024-11-14,Juguetes,Rosario,31200,1,Completado
+P054,CL082,2024-11-20,Hogar,Buenos Aires,52300,3,Completado
+P055,CL018,2024-11-26,Ropa,Mendoza,11200,2,Completado
+P056,CL065,2024-12-03,Electrónica,Córdoba,134700,2,Completado
+P057,CL027,2024-12-09,Juguetes,Buenos Aires,44500,1,Completado
+P058,CL093,2024-12-15,Hogar,Rosario,61200,3,Completado
+P059,CL050,2024-12-21,Ropa,Buenos Aires,18900,2,Completado
+P060,CL036,2024-12-27,Electrónica,Mendoza,95600,1,Completado
